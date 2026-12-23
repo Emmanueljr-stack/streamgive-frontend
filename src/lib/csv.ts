@@ -62,3 +62,18 @@ export function buildWithdrawalHistoryCsv(withdrawals: Withdrawal[]): string {
 
   return UTF8_BOM + [WITHDRAWAL_CSV_HEADERS, ...rows].map((row) => row.join(',')).join('\n');
 }
+export function buildNgoStreamsCsv(streams: Stream[]): string {
+  const headers = ['id', 'onChainId', 'donor', 'token', 'rate', 'balance', 'withdrawn', 'status', 'createdAt'];
+  const rows = streams.map((s) => [
+    s.id,
+    s.onChainId,
+    s.donor.address,
+    s.tokenAddress,
+    s.rate,
+    s.balance,
+    s.withdrawn,
+    s.status,
+    s.createdAt,
+  ]);
+  return serializeCsv(headers, rows);
+}
