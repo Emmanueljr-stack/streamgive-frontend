@@ -23,6 +23,15 @@ function escapeCsvField(value: string): string {
   return /[",\r\n]/.test(guarded) ? `"${guarded.replace(/"/g, '""')}"` : guarded;
 }
 
+/** Serializes a header row and data rows with the same field escaping and
+ * UTF-8 BOM as the other CSV exports. */
+function serializeCsv(headers: string[], rows: string[][]): string {
+  return (
+    UTF8_BOM +
+    [headers, ...rows.map((row) => row.map(escapeCsvField))].map((row) => row.join(',')).join('\n')
+  );
+}
+
 /** Builds a CSV of a donor's streams for the dashboard's "Export CSV"
  * button — one row per stream, amounts run through formatTokenAmount. Prefixed with
  * a UTF-8 BOM so spreadsheet applications correctly decode non-ASCII characters. */
